@@ -54,6 +54,7 @@ export class Bot {
   private lx = 0;
   private lz = 0;
   private flee = 0;
+  private blocked = 0;
 
   constructor(private readonly g: Game) {}
 
@@ -123,8 +124,17 @@ export class Bot {
       this.forX = x;
       this.forZ = z;
     }
-    if (p.jam > 2.5) p.reverse(1.2);
-    p.drive(1 / 60);
+    if (p.jam > 2.5) {
+      p.reverse(1.2);
+      this.blocked = 6;
+    }
+    this.blocked -= 1 / 60;
+    // Someone on the run does not brake for lights or for whoever is standing in the road.
+    p.wild = speed > 25;
+    // Queueing behind something that will never move gets nobody anywhere, so go round it once the way is open.
+    const left = dist2(v.x, v.z, x, z);
+    if (this.blocked > 0 && left < 60 && sim.nav.open(v.x, v.z, x, z, 1)) p.aim(x, z, Math.min(speed, 5 + left * 0.25), 1 / 60);
+    else p.drive(1 / 60);
     out.mz = v.ctl.throttle;
     out.mx = v.ctl.steer;
     out.jumpHeld = v.ctl.handbrake;

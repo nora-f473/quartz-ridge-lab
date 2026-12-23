@@ -473,7 +473,7 @@ const paperTrail: Mission = {
         const y = s.place('depotYard');
         const v = s.place('depotVan');
         const van = park(s, 'courier', v.x, v.z, v.yaw);
-        van.hp = van.spec.hp * 1.7;
+        van.hp = van.spec.hp * 2.4;
         s.vars.van = van;
         squad(s, 'guards', [[y.x - 8, y.z + 10, 'warden'], [y.x + 9, y.z + 6, 'hornet'], [y.x + 2, y.z - 8, 'warden'], [y.x + 18, y.z - 4, 'kestrel'], [y.x - 14, y.z - 10, 'hornet']], { skill: 0.34, armor: 15, sight: 26, face: { x: y.x, z: y.z + 40 } });
         s.meanwhile(s.say('june', 'The grey van. Quietly, loudly, I don\'t mind. I\'m a radio host, not your mother.'));
@@ -484,7 +484,7 @@ const paperTrail: Mission = {
       name: 'Loose pages', hour: 11, at: { x: 423, z: 190, yaw: 0 },
       setup: (s) => {
         const van = park(s, 'courier', 423, 190, 0);
-        van.hp = van.spec.hp * 1.7;
+        van.hp = van.spec.hp * 2.4;
         s.vars.van = van;
         s.sim.player.sit(van);
       },
